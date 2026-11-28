@@ -117,7 +117,7 @@ function card(d) {
     <p class="evidence">${d.evidence}</p>
     ${d.note ? `<p class="note">${d.note}</p>` : ""}
     <a class="buy" href="${d.url}" target="_blank" rel="noopener">View at ${d.store} &rarr;</a>
-    <p class="checked">Checked ${checkedLabel(d.checked)} &middot; ${d.source}</p>
+    <p class="checked">Checked <strong>${checkedLabel(d.checked)}</strong> &middot; ${d.source}</p>
   </article>`;
 }
 
@@ -130,8 +130,8 @@ function renderAll(s) {
   if (s.store) active.push(s.store);
   if (s.min) active.push(`${s.min}%+ off`);
   const activeHtml = active.length
-    ? `<div class="active">Showing ${filtered.length} of ${total} deals for ${active.map((a) => `<span class="chip">${a}</span>`).join(" ")} <button id="clear" type="button">Clear all</button></div>`
-    : `<div class="active">Showing all ${total} verified deals</div>`;
+    ? `<div class="active">Showing <strong>${filtered.length}</strong> of <strong>${total}</strong> deals for ${active.map((a) => `<span class="chip">${a}</span>`).join(" ")} <button id="clear" type="button">Clear all</button></div>`
+    : `<div class="active">Showing all <strong>${total}</strong> verified deals</div>`;
 
   $("#results").innerHTML =
     activeHtml +
@@ -157,7 +157,7 @@ function renderCompare() {
         <span class="verdict v-${o.verdict}">${VERDICT_LABEL[o.verdict]}</span>
         <p class="evidence">${o.evidence}</p>
         <a class="buy" href="${o.url}" target="_blank" rel="noopener">View at ${o.store} &rarr;</a>
-        <p class="checked">Checked ${checkedLabel(o.checked)} &middot; ${o.source}</p>
+        <p class="checked">Checked <strong>${checkedLabel(o.checked)}</strong> &middot; ${o.source}</p>
       </div>`,
       )
       .join("");
@@ -230,7 +230,7 @@ function setState(patch) {
 function renderStats() {
   const el = document.querySelector(".stats");
   if (el)
-    el.innerHTML = `<strong>${deals.length} deals</strong> &middot; <strong>${STORES.length} stores</strong> &middot; <strong>${CATEGORIES.length} categories</strong> &middot; all prices checked <strong>Nov 28, 2026</strong>`;
+    el.innerHTML = `<strong>${deals.length} deals</strong> &middot; <strong>${STORES.length} stores</strong> &middot; <strong>${CATEGORIES.length} categories</strong> &middot; <span class="nowrap">all prices checked <strong>Nov 28, 2026</strong></span>`;
 }
 
 function render() {

@@ -15,44 +15,48 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-.masthead { background: var(--navy); color: #fff; padding: 28px 0 22px; }
+.masthead { background: var(--navy); color: #fff; padding: 18px 0 14px; }
 .masthead .kicker { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--amber); font-weight: 700; }
-.masthead h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; }
-.masthead .sub { margin: 0 0 10px; max-width: 720px; color: #d7dce6; font-size: 16px; }
+.masthead h1 { margin: 0 0 6px; font-size: 36px; line-height: 1.1; }
+.masthead .sub { margin: 0 0 8px; max-width: 900px; color: #d7dce6; font-size: 16px; }
 .masthead .stats { margin: 0; color: #fff; font-size: 14px; }
 .masthead .stats strong { color: var(--amber); }
-.tabs { display: flex; gap: 8px; margin: 18px 0 12px; flex-wrap: wrap; }
+.nowrap { white-space: nowrap; }
+.tabs { display: flex; gap: 8px; margin: 14px 0 10px; flex-wrap: wrap; }
 .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
 .tabs button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-.controls .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.controls .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .controls label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.controls label:first-child { flex: 1; min-width: 200px; }
 .controls input, .controls select { display: block; margin-top: 4px; font: inherit; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-width: 0; }
-.controls input { width: 260px; }
-.active { margin: 14px 2px; color: var(--muted); font-size: 14px; }
-.chip { display: inline-block; background: #e8eefc; color: var(--blue); border-radius: 999px; padding: 1px 9px; margin: 0 2px; font-weight: 600; }
+.controls input { width: 100%; }
+.active { margin: 10px 2px; color: var(--ink); font-size: 14px; }
+.active strong { font-weight: 800; }
+.chip { display: inline-block; background: var(--blue); color: #fff; border-radius: 999px; padding: 1px 9px; margin: 0 2px; font-weight: 700; }
 .active button, .empty button { font: inherit; cursor: pointer; color: var(--blue); background: none; border: none; text-decoration: underline; padding: 0; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; }
 .card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
 .card-top .store { color: var(--blue); text-transform: uppercase; letter-spacing: .05em; }
 .card-top .cat { color: var(--muted); }
-.card h3 { margin: 8px 0 10px; font-size: 17px; line-height: 1.3; }
+.card h3 { margin: 6px 0 8px; font-size: 16px; line-height: 1.25; }
 .prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .sale { font-size: 26px; font-weight: 800; }
 .was { color: var(--muted); font-size: 14px; }
 .was em { font-style: normal; }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 6px; }
 .pct { background: var(--red); color: #fff; font-weight: 800; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
 .save { background: #e6f4ea; color: var(--green); font-weight: 700; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
-.verdict { border-radius: 6px; padding: 2px 8px; font-size: 14px; font-weight: 700; }
-.v-new-low { background: #d9f2e2; color: var(--green); }
-.v-price-cut { background: #e8eefc; color: var(--blue); }
-.v-list-discount { background: #f1eafd; color: var(--violet); }
-.evidence { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
-.note { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-.buy { display: inline-block; margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.verdict { border-radius: 6px; padding: 2px 8px; font-size: 14px; font-weight: 700; color: #fff; }
+.v-new-low { background: var(--green); }
+.v-price-cut { background: var(--blue); }
+.v-list-discount { background: var(--violet); }
+.evidence { margin: 0 0 4px; font-size: 14px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.note { margin: 0 0 4px; font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.buy { display: inline-block; margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--blue); text-decoration: none; }
 .buy:hover { text-decoration: underline; }
-.checked { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.checked { margin: 6px 0 0; font-size: 12px; color: #434c5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.checked strong { color: var(--ink); }
 .empty { font-size: 16px; padding: 30px 0; text-align: center; }
 .cmp-intro { color: var(--muted); margin: 14px 2px; }
 .cmp-block { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
@@ -61,7 +65,7 @@ body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Ari
 .cmp-cell { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 .cmp-cell.lowest { border: 2px solid var(--green); }
 .cmp-store { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; color: var(--blue); }
-.lowest-tag { background: var(--green); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.lowest-tag { background: var(--green); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 13px; text-transform: none; letter-spacing: 0; }
 .cmp-price { font-size: 28px; font-weight: 800; margin: 6px 0 2px; }
 .cmp-was { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
 .cmp-cell .evidence { margin-bottom: 8px; }
