@@ -1,5 +1,9 @@
 # Deal Scout — Black Friday & Cyber Monday 2026
 
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/forluhang1109-byte/black-friday-deal-finder-makefun/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/forluhang1109-byte/black-friday-deal-finder-makefun/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+
 A real Black Friday and Cyber Monday deal finder: 55 deals, each found and
 checked on Nov 28, 2026 at its store or in a deals source that names the store
 and both prices. Every deal shows the product, store, store link, sale price,
@@ -7,7 +11,7 @@ usual price with its reference, discount, check time, and an honest verdict
 (New low / Strong price / List discount). Search and filter by category,
 store and discount; compare the same product across stores.
 
-Built for the make.fun bounty `black-friday-deal-finder-01`.
+Built for the [make.fun bounty `black-friday-deal-finder-01`](https://make.fun/bounty/black-friday-deal-finder-01).
 
 ## Run it
 
