@@ -1,0 +1,91 @@
+/* Deal Scout — plain, fast, readable on desktop and phone. No external assets. */
+:root {
+  --ink: #1a2233;
+  --muted: #5b6474;
+  --line: #dfe3ea;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --navy: #14213d;
+  --amber: #f4a900;
+  --green: #0e7a3d;
+  --blue: #175cd3;
+  --violet: #6b3fd4;
+  --red: #b42318;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.masthead { background: var(--navy); color: #fff; padding: 28px 0 22px; }
+.masthead .kicker { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--amber); font-weight: 700; }
+.masthead h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; }
+.masthead .sub { margin: 0 0 10px; max-width: 720px; color: #d7dce6; font-size: 16px; }
+.masthead .stats { margin: 0; color: #fff; font-size: 14px; }
+.masthead .stats strong { color: var(--amber); }
+.tabs { display: flex; gap: 8px; margin: 18px 0 12px; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.tabs button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.controls .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.controls label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.controls input, .controls select { display: block; margin-top: 4px; font: inherit; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-width: 0; }
+.controls input { width: 260px; }
+.active { margin: 14px 2px; color: var(--muted); font-size: 14px; }
+.chip { display: inline-block; background: #e8eefc; color: var(--blue); border-radius: 999px; padding: 1px 9px; margin: 0 2px; font-weight: 600; }
+.active button, .empty button { font: inherit; cursor: pointer; color: var(--blue); background: none; border: none; text-decoration: underline; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
+.card-top .store { color: var(--blue); text-transform: uppercase; letter-spacing: .05em; }
+.card-top .cat { color: var(--muted); }
+.card h3 { margin: 8px 0 10px; font-size: 17px; line-height: 1.3; }
+.prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sale { font-size: 26px; font-weight: 800; }
+.was { color: var(--muted); font-size: 14px; }
+.was em { font-style: normal; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+.pct { background: var(--red); color: #fff; font-weight: 800; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
+.save { background: #e6f4ea; color: var(--green); font-weight: 700; border-radius: 6px; padding: 2px 8px; font-size: 14px; }
+.verdict { border-radius: 6px; padding: 2px 8px; font-size: 14px; font-weight: 700; }
+.v-new-low { background: #d9f2e2; color: var(--green); }
+.v-price-cut { background: #e8eefc; color: var(--blue); }
+.v-list-discount { background: #f1eafd; color: var(--violet); }
+.evidence { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+.note { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.buy { display: inline-block; margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.buy:hover { text-decoration: underline; }
+.checked { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.empty { font-size: 16px; padding: 30px 0; text-align: center; }
+.cmp-intro { color: var(--muted); margin: 14px 2px; }
+.cmp-block { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.cmp-block h3 { margin: 0 0 12px; font-size: 19px; }
+.cmp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cmp-cell { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.cmp-cell.lowest { border: 2px solid var(--green); }
+.cmp-store { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; color: var(--blue); }
+.lowest-tag { background: var(--green); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.cmp-price { font-size: 28px; font-weight: 800; margin: 6px 0 2px; }
+.cmp-was { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.cmp-cell .evidence { margin-bottom: 8px; }
+.method { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+.method h3 { margin: 4px 0 10px; }
+.method p, .method li { font-size: 15px; }
+footer { padding: 26px 16px 40px; color: var(--muted); font-size: 13px; }
+footer .fine { margin-top: 6px; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .cmp-row { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 32px; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .masthead { padding: 16px 0 12px; }
+  .masthead h1 { font-size: 28px; margin-bottom: 6px; }
+  .masthead .sub { display: none; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 12px 0 10px; padding-bottom: 2px; }
+  .tabs button { white-space: nowrap; padding: 8px 13px; }
+  .controls .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; padding: 10px; }
+  .controls label:first-child { grid-column: 1 / -1; }
+  .controls label { width: auto; }
+  .controls input, .controls select { width: 100%; }
+  .card { padding: 12px 14px; }
+  .card h3 { font-size: 16px; }
+}
