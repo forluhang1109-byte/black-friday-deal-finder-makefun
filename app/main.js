@@ -13,9 +13,9 @@ const VERDICT_LABEL = {
 const VERDICT_RANK = { "new-low": 0, "price-cut": 1, "list-discount": 2 };
 
 const SORTS = [
+  ["saved", "Most $ saved"],
   ["best", "Best deals"],
   ["pct", "Biggest % off"],
-  ["saved", "Most $ saved"],
   ["price", "Lowest price"],
   ["recent", "Recently checked"],
 ];
@@ -55,7 +55,7 @@ function readState() {
     cat: p.get("cat") || "",
     store: p.get("store") || "",
     min: Number(p.get("min") || 0),
-    sort: p.get("sort") || "best",
+    sort: p.get("sort") || "saved",
   };
 }
 
@@ -66,7 +66,7 @@ function writeState(s) {
   if (s.cat) p.set("cat", s.cat);
   if (s.store) p.set("store", s.store);
   if (s.min) p.set("min", String(s.min));
-  if (s.sort !== "best") p.set("sort", s.sort);
+  if (s.sort !== "saved") p.set("sort", s.sort);
   const qs = p.toString();
   history.replaceState(null, "", qs ? "?" + qs : location.pathname);
 }
@@ -133,6 +133,28 @@ function renderAll(s) {
     ? `<div class="active">Showing <strong>${filtered.length}</strong> of <strong>${total}</strong> deals for ${active.map((a) => `<span class="chip">${a}</span>`).join(" ")} <button id="clear" type="button">Clear all</button></div>`
     : `<div class="active">Showing all <strong>${total}</strong> verified deals</div>`;
 
+  // Default view (no filters): a structured first screen — the 3 biggest
+  // savings as cards, a cross-store strip, the next biggest savings as
+  // compact rows, then the rest of the deals. Filtered views keep the
+  // plain grid.
+  if (!active.length) {
+    const top = filtered.slice(0, 3);
+    const topIds = new Set(top.map((d) => d.id));
+    const big = [...deals]
+      .filter((d) => !topIds.has(d.id))
+      .sort((a, b) => saved(b) - saved(a))
+      .slice(0, 10);
+    const bigIds = new Set(big.map((d) => d.id));
+    const rest = filtered.filter((d) => !topIds.has(d.id) && !bigIds.has(d.id));
+    $("#results").innerHTML =
+      activeHtml +
+      `<div class="grid">${top.map(card).join("")}</div>` +
+      xstripHtml() +
+      bigSavingsHtml(big) +
+      `<h2 class="allhead">All deals</h2><div class="grid">${rest.map(card).join("")}</div>`;
+    return;
+  }
+
   $("#results").innerHTML =
     activeHtml +
     (filtered.length
@@ -140,7 +162,38 @@ function renderAll(s) {
       : `<p class="empty">No deals match those filters. <button id="clear2" type="button">Clear all filters</button></p>`);
 
   const clear = $("#clear") || $("#clear2");
-  if (clear) clear.addEventListener("click", () => setState({ q: "", cat: "", store: "", min: 0, sort: "best" }));
+  if (clear) clear.addEventListener("click", () => setState({ q: "", cat: "", store: "", min: 0, sort: "saved" }));
+}
+
+// Same product at three stores, lowest price in green — from the comparisons
+// data, so every price here is one of the checked deals.
+function xstripHtml() {
+  const byId = Object.fromEntries(deals.map((d) => [d.id, d]));
+  const rows = comparisons
+    .filter((c) => c.offers.length >= 3)
+    .slice(0, 2)
+    .map((c) => {
+      const offers = c.offers.map((id) => byId[id]);
+      const best = Math.min(...offers.map((o) => o.price));
+      const chips = offers
+        .map((o) => `<span class="xchip${o.price === best ? " lowest" : ""}">${o.store} <strong>${money(o.price)}</strong></span>`)
+        .join("");
+      return `<div class="xrow"><span class="xprod">${c.product}</span><span class="xchips">${chips}</span></div>`;
+    })
+    .join("");
+  if (!rows) return "";
+  return `<section class="xstrip"><h2>Same product, three stores — lowest in green</h2>${rows}</section>`;
+}
+
+// The biggest dollar savings as compact one-line rows.
+function bigSavingsHtml(list) {
+  const rows = list
+    .map(
+      (d) =>
+        `<div class="mrow"><span class="mtitle">${d.title}</span><span class="mstore">${d.store}</span><span class="mprice">${money(d.price)}</span><span class="msave">Save ${money(saved(d))}</span><span class="mpct">-${pctOff(d)}%</span></div>`,
+    )
+    .join("");
+  return `<section class="morelist"><h2>Biggest dollar savings</h2>${rows}</section>`;
 }
 
 function renderCompare() {
@@ -161,7 +214,9 @@ function renderCompare() {
       </div>`,
       )
       .join("");
-    return `<section class="cmp-block"><h3>${c.product}</h3><div class="cmp-row">${cells}</div></section>`;
+    // The row fits the number of stores: a two-store product takes two
+    // columns, so no empty slot is left over.
+    return `<section class="cmp-block"><h3>${c.product}</h3><div class="cmp-row" style="grid-template-columns: repeat(${offers.length}, 1fr)">${cells}</div></section>`;
   });
   $("#results").innerHTML = `<p class="cmp-intro">The same product at more than one store, each price checked on ${CHECKED_DATE}. The lowest price is marked.</p>` + blocks.join("");
 }
@@ -178,7 +233,7 @@ function renderMethod() {
     </ul>
     <p>Prices move during Black Friday week. The store page is the final word — check it before you buy, and note any condition on the card, such as a coupon to clip or a doorbuster end time.</p>
     <h3>Sources used</h3>
-    <p>CNN Underscored (Amazon and Apple Black Friday roundups, Nov 27–28; Black Friday headphone deals, Nov 28), the Best Buy product page for the Sony WH-1000XM5 (Nov 28), Target's Black Friday headphones and Switch games sale pages (Nov 28), Popular Science (Black Friday power tool deals, Nov 27), Brickfact and Bricksvalue (LEGO Black Friday prices, Nov 27–28).</p>
+    <p>CNN Underscored (Amazon and Apple Black Friday roundups, Nov 27–28; Black Friday headphone deals, Nov 28; Black Friday TV deals, Nov 28), PC Guide (Black Friday TV deals, prices checked on Amazon, Nov 28), the Best Buy product page for the Sony WH-1000XM5 (Nov 28), Best Buy's Black Friday laptop and TV sale (Nov 28), Walmart's Black Friday laptop and TV sale (Nov 28), Target's Black Friday headphones, games and vacuum sale pages (Nov 28), Popular Science (Black Friday power tool deals, Nov 27), Brickfact and Bricksvalue (LEGO Black Friday prices, Nov 27–28).</p>
   </section>`;
 }
 
@@ -233,8 +288,24 @@ function renderStats() {
     el.innerHTML = `<strong>${deals.length} deals</strong> &middot; <strong>${STORES.length} stores</strong> &middot; <strong>${CATEGORIES.length} categories</strong> &middot; <span class="nowrap">all prices checked <strong>Nov 28, 2026</strong></span>`;
 }
 
+// The KPI strip in the masthead: all four numbers are computed from the
+// deals data, so they can never drift from the list below.
+function renderKPI() {
+  const el = document.querySelector("#kpi");
+  if (!el) return;
+  const totalSaved = deals.reduce((a, d) => a + (d.was - d.price), 0);
+  const maxPct = Math.max(...deals.map((d) => pctOff(d)));
+  const lows = deals.filter((d) => d.verdict === "new-low").length;
+  el.innerHTML = `
+    <div class="kpi-box"><span class="kpi-num">${deals.length}</span><span class="kpi-label">verified deals</span></div>
+    <div class="kpi-box"><span class="kpi-num">${lows}</span><span class="kpi-label">new lowest prices</span></div>
+    <div class="kpi-box"><span class="kpi-num">$${Math.round(totalSaved).toLocaleString("en-US")}</span><span class="kpi-label">total saved</span></div>
+    <div class="kpi-box"><span class="kpi-num">${maxPct}%</span><span class="kpi-label">biggest cut</span></div>`;
+}
+
 function render() {
   renderStats();
+  renderKPI();
   renderTabs(state);
   if (state.view === "compare") {
     $("#controls").innerHTML = "";
