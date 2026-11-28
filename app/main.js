@@ -178,20 +178,27 @@ function renderMethod() {
     </ul>
     <p>Prices move during Black Friday week. The store page is the final word — check it before you buy, and note any condition on the card, such as a coupon to clip or a doorbuster end time.</p>
     <h3>Sources used</h3>
-    <p>CNN Underscored (Amazon and Apple Black Friday roundups, Nov 27–28), the Best Buy product page for the Sony WH-1000XM5 (Nov 28), ohhifi (Sony WH-1000XM6), Target's Black Friday headphones and Switch games sale pages (Nov 28), Popular Science (Black Friday power tool deals, Nov 27), Brickfact and Bricksvalue (LEGO Black Friday prices, Nov 27–28).</p>
+    <p>CNN Underscored (Amazon and Apple Black Friday roundups, Nov 27–28; Black Friday headphone deals, Nov 28), the Best Buy product page for the Sony WH-1000XM5 (Nov 28), Target's Black Friday headphones and Switch games sale pages (Nov 28), Popular Science (Black Friday power tool deals, Nov 27), Brickfact and Bricksvalue (LEGO Black Friday prices, Nov 27–28).</p>
   </section>`;
 }
 
 function renderControls(s) {
   $("#controls").innerHTML = `
     <div class="row">
-      <label>Search <input id="q" type="search" value="${s.q.replace(/"/g, "&quot;")}" placeholder="Product, brand or model"></label>
+      <label>Search <input id="q" type="search" value="${s.q.replace(/"/g, "&quot;")}" placeholder="Product or brand"></label>
       <label>Category <select id="cat">${option("", "All categories")}${CATEGORIES.map((c) => option(c, c, s.cat)).join("")}</select></label>
       <label>Store <select id="store">${option("", "All stores")}${STORES.map((t) => option(t, t, s.store)).join("")}</select></label>
       <label>Discount <select id="min">${MIN_OPTIONS.map(([v, l]) => option(v, l, String(s.min))).join("")}</select></label>
       <label>Sort <select id="sort">${SORTS.map(([v, l]) => option(v, l, s.sort)).join("")}</select></label>
     </div>`;
-  $("#q").addEventListener("input", (e) => setState({ q: e.target.value }));
+  // Typing in search must not rebuild the controls: rebuilding the input
+  // element on every keystroke drops focus after the first character.
+  // Update the query in place and re-render only the results.
+  $("#q").addEventListener("input", (e) => {
+    state = { ...state, q: e.target.value };
+    writeState(state);
+    renderAll(state);
+  });
   $("#cat").addEventListener("change", (e) => setState({ cat: e.target.value }));
   $("#store").addEventListener("change", (e) => setState({ store: e.target.value }));
   $("#min").addEventListener("change", (e) => setState({ min: Number(e.target.value) }));
@@ -220,7 +227,14 @@ function setState(patch) {
   render();
 }
 
+function renderStats() {
+  const el = document.querySelector(".stats");
+  if (el)
+    el.innerHTML = `<strong>${deals.length} deals</strong> &middot; <strong>${STORES.length} stores</strong> &middot; <strong>${CATEGORIES.length} categories</strong> &middot; all prices checked <strong>Nov 28, 2026</strong>`;
+}
+
 function render() {
+  renderStats();
   renderTabs(state);
   if (state.view === "compare") {
     $("#controls").innerHTML = "";

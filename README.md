@@ -1,6 +1,6 @@
 # Deal Scout — Black Friday & Cyber Monday 2026
 
-A real Black Friday and Cyber Monday deal finder: 47 deals, each found and
+A real Black Friday and Cyber Monday deal finder: 55 deals, each found and
 checked on Nov 28, 2026 at its store or in a deals source that names the store
 and both prices. Every deal shows the product, store, store link, sale price,
 usual price with its reference, discount, check time, and an honest verdict
@@ -32,7 +32,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ## Layout
 
 - `app/index.html`, `app/style.css`, `app/main.js` — the site
-- `app/data.js` — the 47 checked deals and the cross-store comparisons
+- `app/data.js` — the 55 checked deals and the cross-store comparisons
 - `screenshots/` — 4 renders of the site (desktop, filtered, compare, phone)
 - `vendor/makefun-frontend.ts` — the kit's library, unchanged
 - `shots.json` — what each screenshot shows
